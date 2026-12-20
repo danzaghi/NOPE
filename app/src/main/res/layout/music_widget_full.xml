@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Full-bleed Canvas-composited album art + Palette scrim + Space Grotesk title/artist -->
+    <ImageView
+        android:id="@+id/widget_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/music_widget_label"
+        android:scaleType="fitXY" />
+
+    <!-- Bottom overlay: interactive progress bar with moving dot + live timestamps + controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
+
+        <!-- Interactive 22dp-tall progress zone with Canvas track + fill + moving dot and 10 tap-to-seek segments -->
+        <FrameLayout
+            android:id="@+id/widget_progress_container"
+            android:layout_width="match_parent"
+            android:layout_height="22dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp">
+
+            <ImageView
+                android:id="@+id/widget_progress_img"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Playback progress"
+                android:scaleType="fitXY" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <TextView
+                    android:id="@+id/seek_0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to start"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 15%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 25%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 35%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_4"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 45%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_5"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 55%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_6"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 65%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_7"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 75%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_8"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 85%"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/seek_9"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/music_widget_seek_ripple"
+                    android:contentDescription="Seek to 95%"
+                    android:text="" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Live timestamps row (tabular numerals, updated every 1s via partial RemoteViews!) -->
+        <LinearLayout
+            android:id="@+id/widget_time_row"
+            android:layout_width="match_parent"
+            android:layout_height="15dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_time_elapsed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="start"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:text="0:00"
+                android:textColor="#BFFFFFFF"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/widget_time_total"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:text="0:00"
+                android:textColor="#BFFFFFFF"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Clean centered transport row (Prev / Play-Pause / Next centered, Heart right) -->
+        <LinearLayout
+            android:id="@+id/widget_controls_row"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="2dp">
+
+            <!-- Optical balance spacer keeping Play/Pause dead-center under the progress bar -->
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="1dp"
+                android:text="" />
+
+            <ImageButton
+                android:id="@+id/btn_prev"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/music_widget_ripple"
+                android:contentDescription="Previous track"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_music_prev" />
+
+            <ImageButton
+                android:id="@+id/btn_play_pause"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/music_widget_ripple"
+                android:contentDescription="Play or Pause"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_music_play" />
+
+            <ImageButton
+                android:id="@+id/btn_next"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/music_widget_ripple"
+                android:contentDescription="Next track"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_music_next" />
+
+            <ImageButton
+                android:id="@+id/btn_like"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/music_widget_ripple"
+                android:contentDescription="Like track"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_music_heart" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

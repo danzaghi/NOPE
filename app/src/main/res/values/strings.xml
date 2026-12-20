@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">NOPE</string>
+    <string name="music_widget_label">NOPE Player</string>
+    <string name="music_widget_description">Full-bleed album art player with Palette scrim and shuffle.</string>
+</resources>
